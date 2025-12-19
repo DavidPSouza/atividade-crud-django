@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+{% load django_bootstrap5 %}
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalhes do Funcionário</title>
+    {% bootstrap_css %}
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h4>Detalhes do Funcionário</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Nome:</strong> {{ fun.nome }}</p>
+            <p><strong>CPF:</strong> {{ fun.cpf }}</p>
+            <p><strong>Email:</strong> {{ fun.email }}</p>
+            <p><strong>Remuneração:</strong> R$ {{ fun.remuneracao }}</p>
+
+            <a href="{% url 'lista_funcionarios' %}" class="btn btn-secondary">
+                Voltar
+            </a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

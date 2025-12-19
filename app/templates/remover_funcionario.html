@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+{% load django_bootstrap5 %}
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Exclusão</title>
+    {% bootstrap_css %}
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-danger text-white">
+            <h4>Confirmar Exclusão de Funcionário</h4>
+        </div>
+
+        <div class="card-body">
+            <p class="mb-3">
+                Você está prestes a excluir o funcionário abaixo.
+                <strong>Esta ação não pode ser desfeita.</strong>
+            </p>
+
+            <ul class="list-group mb-4">
+                <li class="list-group-item">
+                    <strong>Nome:</strong> {{ object.nome }}
+                </li>
+                <li class="list-group-item">
+                    <strong>CPF:</strong> {{ object.cpf }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Email:</strong> {{ object.email }}
+                </li>
+                <li class="list-group-item">
+                    <strong>Remuneração:</strong> R$ {{ object.remuneracao }}
+                </li>
+            </ul>
+
+            <form method="post">
+                {% csrf_token %}
+                <a href="{% url 'lista_funcionarios' %}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-danger">
+                    Confirmar Exclusão
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
